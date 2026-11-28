@@ -82,6 +82,9 @@ export type ClientMessage =
         | {
             type: "local";
             guestName: string;
+          }
+        | {
+            type: "computer";
           };
     }
   | {
@@ -131,7 +134,7 @@ export type ServerMessage =
       playerColor: CheckerColor | "both";
       status: GameStatus;
       gameId: GameId;
-      mode: "online" | "local";
+      mode: "online" | "local" | "computer";
       players: { red: Player; black: Player | null };
     }
   | {
